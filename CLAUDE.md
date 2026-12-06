@@ -11,7 +11,7 @@ Static Vite + React 19 + TypeScript site, hosted on Vercel. No backend, no datab
 - Before calling a change done: `npm test`, `npm run lint`, `npm run build`.
 
 ## Layout
-- Tabs (Home, Experience, Projects, Skills, Education) live in the URL hash (`/#projects`),
+- Tabs (Home, Experience, Skills, Education; Projects is hidden for now) live in the URL hash (`/#skills`),
   defined in `src/lib/tabs.ts`. All panels stay mounted; inactive ones are `hidden`.
   No element id may equal a tab id (it would make the browser jump-scroll).
 - `src/components/` — Header (photo + name), TabNav, Panel, Sections (each tab's content),

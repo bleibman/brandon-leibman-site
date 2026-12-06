@@ -38,7 +38,7 @@ describe("runCommand", () => {
 
   it("lists every command in help", () => {
     const help = texts("help").join("\n");
-    for (const cmd of ["about", "experience", "projects", "skills", "education", "contact", "cd", "clear"]) {
+    for (const cmd of ["about", "experience", "skills", "education", "contact", "cd", "clear"]) {
       expect(help).toContain(cmd);
     }
   });
@@ -55,15 +55,20 @@ describe("runCommand", () => {
     expect(texts("about")).toEqual(["First paragraph.", "Second paragraph.", "→ more detail: cd home"]);
   });
 
-  it("experience, projects, skills and education read from the profile", () => {
+  it("experience, skills and education read from the profile", () => {
     expect(texts("experience")[0]).toBe("1842 – 1843  Programmer, Engine Co");
-    expect(texts("projects")[0]).toBe("Notes: Math, Cards");
     expect(texts("skills")[0]).toBe("Math: Algebra, Analysis");
     expect(texts("education").slice(0, 2)).toEqual(["Tutoring, Home (1820s)", "Reading, Self"]);
   });
 
   it("section commands print without switching tabs", () => {
-    expect(runCommand("projects", profile).navigate).toBeUndefined();
+    expect(runCommand("skills", profile).navigate).toBeUndefined();
+  });
+
+  it("projects is hidden for now: no command, no tab", () => {
+    expect(runCommand("projects", profile).lines[0].kind).toBe("error");
+    expect(runCommand("cd projects", profile).navigate).toBeUndefined();
+    expect(texts("help").join("\n")).not.toContain("projects");
   });
 
   it("contact links are clickable, with mailto for email", () => {
@@ -78,7 +83,7 @@ describe("runCommand", () => {
   });
 
   it("cd opens a tab", () => {
-    expect(runCommand("cd projects", profile).navigate).toBe("projects");
+    expect(runCommand("cd experience", profile).navigate).toBe("experience");
     expect(runCommand("open Skills", profile).navigate).toBe("skills");
     expect(runCommand("cd /education/", profile).navigate).toBe("education");
   });
@@ -108,7 +113,7 @@ describe("runCommand", () => {
   });
 
   it("works with the real profile for every command", () => {
-    for (const cmd of ["help", "about", "experience", "projects", "skills", "education", "contact", "whoami"]) {
+    for (const cmd of ["help", "about", "experience", "skills", "education", "contact", "whoami"]) {
       expect(runCommand(cmd, realProfile).lines.length).toBeGreaterThan(0);
     }
   });

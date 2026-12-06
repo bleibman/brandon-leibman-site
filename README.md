@@ -27,7 +27,7 @@ Everything shown on the page comes from `src/data/profile.ts`. Edit that file; n
 
 ## Terminal commands
 
-The terminal on the Home tab accepts `help`, `about`, `experience`, `projects`, `skills`,
+The terminal on the Home tab accepts `help`, `about`, `experience`, `skills`,
 `education`, `contact`, `cd <tab>`, `whoami`, and `clear`, plus any command shown in the
 intro (`terminalLines` in `profile.ts`), which replays exactly the output shown there (this
 wins over a built-in with the same name). Add or change commands in

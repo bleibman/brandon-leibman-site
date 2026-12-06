@@ -3,7 +3,12 @@ import { TABS, hashForTab, headingId, isTabId, tabFromHash } from "./tabs";
 
 describe("tabFromHash", () => {
   it("reads a tab from the hash", () => {
-    expect(tabFromHash("#projects")).toBe("projects");
+    expect(tabFromHash("#skills")).toBe("skills");
+  });
+
+  it("the hidden projects tab falls back to home", () => {
+    expect(isTabId("projects")).toBe(false);
+    expect(tabFromHash("#projects")).toBe("home");
   });
 
   it("defaults to home for an empty hash", () => {

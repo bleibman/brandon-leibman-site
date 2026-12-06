@@ -4,7 +4,7 @@ import Header from "./components/Header";
 import Links from "./components/Links";
 import Panel from "./components/Panel";
 import TabNav from "./components/TabNav";
-import { EducationList, ExperienceList, Home, Projects, Skills } from "./components/Sections";
+import { EducationList, ExperienceList, Home, Skills } from "./components/Sections";
 import { hashForTab, headingId, tabFromHash, type TabId } from "./lib/tabs";
 import { useHashTab } from "./lib/useHashTab";
 
@@ -105,9 +105,6 @@ export default function App() {
           </Panel>
           <Panel tab="experience" title="Experience" active={tab === "experience"}>
             <ExperienceList items={profile.experience} />
-          </Panel>
-          <Panel tab="projects" title="Projects" active={tab === "projects"}>
-            <Projects items={profile.projects} />
           </Panel>
           <Panel tab="skills" title="Skills" active={tab === "skills"}>
             <Skills groups={profile.skills} />

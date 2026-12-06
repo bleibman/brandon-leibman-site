@@ -38,11 +38,10 @@ export const COMMANDS: CommandInfo[] = [
   { usage: "help", example: "help", description: "show this list" },
   { usage: "about", example: "about", description: "who I am" },
   { usage: "experience", example: "experience", description: "where I've worked" },
-  { usage: "projects", example: "projects", description: "things I've built" },
   { usage: "skills", example: "skills", description: "what I work with" },
   { usage: "education", example: "education", description: "where I've studied" },
   { usage: "contact", example: "contact", description: "how to reach me" },
-  { usage: "cd <tab>", example: "cd projects", description: "open a tab, e.g. cd projects" },
+  { usage: "cd <tab>", example: "cd skills", description: "open a tab, e.g. cd skills" },
   { usage: "whoami", example: "whoami", description: "print the current user" },
   { usage: "clear", example: "clear", description: "clear the screen" },
 ];
@@ -116,13 +115,6 @@ export function runCommand(input: string, profile: Profile): CommandResult {
             out(`${job.start} – ${job.end}  ${job.title}, ${job.company}`),
           ),
           tabHint("experience"),
-        ],
-      };
-    case "projects":
-      return {
-        lines: [
-          ...profile.projects.map((p) => out(`${p.name}: ${p.tech.join(", ")}`)),
-          tabHint("projects"),
         ],
       };
     case "skills":
