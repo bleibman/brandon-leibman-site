@@ -1,34 +1,54 @@
-import { useEffect, useState } from "react";
-import { totalChars, visibleLines } from "../lib/typing";
+import { useEffect, useRef, useState } from "react";
+import { charsTypedAt, msPerChar, totalChars, visibleLines } from "../lib/typing";
 import { useReducedMotion } from "../lib/useReducedMotion";
-
-const MS_PER_CHAR = 35;
 
 interface Props {
   lines: string[];
 }
 
+function Lines({ lines, cursor }: { lines: string[]; cursor: "typing" | "idle" | null }) {
+  return (
+    <>
+      {lines.map((line, i) => (
+        <div key={i} className={line.startsWith("$") ? "prompt" : "output"}>
+          {line}
+          {cursor === "typing" && i === lines.length - 1 && (
+            <span className="cursor blinking" />
+          )}
+        </div>
+      ))}
+      {cursor !== "typing" && (
+        <div className="prompt">
+          $ {cursor === "idle" && <span className="cursor" />}
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function Terminal({ lines }: Props) {
   const reducedMotion = useReducedMotion();
   const total = totalChars(lines);
-  const [typed, setTyped] = useState(0);
+  // Visitors who load the page with reduced motion start with the full transcript.
+  const [typed, setTyped] = useState(() => (reducedMotion ? total : 0));
+  // Progress kept across effect re-runs: toggling reduced motion resumes, never replays.
+  const progress = useRef(typed);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || progress.current >= total) return;
+    const step = msPerChar(total);
+    const start = performance.now() - progress.current * step; // resume, don't restart
     const id = window.setInterval(() => {
-      setTyped((n) => {
-        if (n >= total) {
-          window.clearInterval(id);
-          return n;
-        }
-        return n + 1;
-      });
-    }, MS_PER_CHAR);
+      const next = charsTypedAt(performance.now() - start, total);
+      progress.current = next;
+      setTyped(next);
+      if (next >= total) window.clearInterval(id);
+    }, step);
     return () => window.clearInterval(id);
   }, [reducedMotion, total]);
 
-  const shown = reducedMotion ? lines : visibleLines(lines, typed);
   const done = reducedMotion || typed >= total;
+  const shown = done ? lines : visibleLines(lines, typed);
 
   return (
     <div className="terminal" role="img" aria-label={lines.join("\n")}>
@@ -38,17 +58,13 @@ export default function Terminal({ lines }: Props) {
         <span />
       </div>
       <pre className="terminal-body" aria-hidden="true">
-        {shown.map((line, i) => (
-          <div key={i} className={line.startsWith("$") ? "prompt" : "output"}>
-            {line}
-            {!done && i === shown.length - 1 && <span className="cursor" />}
-          </div>
-        ))}
-        {done && (
-          <div className="prompt">
-            $ <span className="cursor" />
-          </div>
-        )}
+        {/* Invisible full transcript reserves the final height so nothing below shifts. */}
+        <div className="terminal-layer terminal-ghost">
+          <Lines lines={lines} cursor={null} />
+        </div>
+        <div className="terminal-layer">
+          <Lines lines={shown} cursor={done ? "idle" : "typing"} />
+        </div>
       </pre>
     </div>
   );

@@ -24,3 +24,25 @@ export function visibleLines(lines: string[], typed: number): string[] {
   }
   return out;
 }
+
+/** Longest the typing animation may run, so motion stops within 5 seconds (WCAG 2.2.2). */
+export const MAX_TYPING_MS = 4000;
+const DEFAULT_MS_PER_CHAR = 35;
+
+/** Delay between characters: normally 35ms, faster for long transcripts. */
+export function msPerChar(total: number): number {
+  if (total <= 0) return DEFAULT_MS_PER_CHAR;
+  return Math.min(DEFAULT_MS_PER_CHAR, MAX_TYPING_MS / total);
+}
+
+/**
+ * How many characters should be visible after `elapsedMs`, based on wall-clock
+ * time rather than timer ticks, so throttled timers (e.g. background tabs)
+ * still finish by the cap.
+ */
+export function charsTypedAt(elapsedMs: number, total: number): number {
+  if (total <= 0) return 0;
+  const step = msPerChar(total);
+  if (elapsedMs >= step * total) return total;
+  return Math.max(0, Math.floor(elapsedMs / step));
+}

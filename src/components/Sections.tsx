@@ -16,7 +16,7 @@ export function About({ paragraphs }: { paragraphs: string[] }) {
 export function ExperienceList({ items }: { items: Experience[] }) {
   return (
     <Section id="experience" title="Experience">
-      <ol className="timeline">
+      <ol className="timeline" role="list">
         {items.map((job) => (
           <li key={`${job.company}-${job.title}-${job.start}`} className="timeline-item">
             <div className="timeline-head">
@@ -28,7 +28,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
               </p>
             </div>
             {job.bullets.length > 0 && (
-              <ul className="bullets">
+              <ul className="bullets" role="list">
                 {job.bullets.map((b) => (
                   <li key={b}>{b}</li>
                 ))}
@@ -57,7 +57,7 @@ export function Projects({ items }: { items: Project[] }) {
               )}
             </h3>
             <p>{p.description}</p>
-            <ul className="tags" aria-label="Technologies">
+            <ul className="tags" role="list" aria-label="Technologies">
               {p.tech.map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -72,7 +72,7 @@ export function Projects({ items }: { items: Project[] }) {
 export function Skills({ items }: { items: string[] }) {
   return (
     <Section id="skills" title="Skills">
-      <ul className="chips">
+      <ul className="chips" role="list">
         {items.map((s) => (
           <li key={s}>{s}</li>
         ))}
@@ -84,7 +84,7 @@ export function Skills({ items }: { items: string[] }) {
 export function EducationList({ items }: { items: Education[] }) {
   return (
     <Section id="education" title="Education">
-      <ul className="education">
+      <ul className="education" role="list">
         {items.map((e) => (
           <li key={e.school}>
             <h3>{e.school}</h3>

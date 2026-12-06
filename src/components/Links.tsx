@@ -20,7 +20,7 @@ export default function Links({ links }: { links: Profile["links"] }) {
   if (entries.length === 0) return null;
 
   return (
-    <ul className="links">
+    <ul className="links" role="list">
       {entries.map(([kind, value]) => {
         const external = kind !== "email";
         return (
