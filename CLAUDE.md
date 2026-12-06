@@ -11,7 +11,13 @@ Static Vite + React 19 + TypeScript site, hosted on Vercel. No backend, no datab
 - Before calling a change done: `npm test`, `npm run lint`, `npm run build`.
 
 ## Layout
-- `src/components/` — Hero, Photo (falls back to initials if `/photo.jpg` is missing),
-  Terminal (typing card), Links, Section, Sections (About/Experience/Projects/Skills/Education).
-- `src/lib/typing.ts` — pure typing logic, tested in `typing.test.ts`.
+- Tabs (Home, Experience, Projects, Skills, Education) live in the URL hash (`/#projects`),
+  defined in `src/lib/tabs.ts`. All panels stay mounted; inactive ones are `hidden`.
+  No element id may equal a tab id (it would make the browser jump-scroll).
+- `src/components/` — Header (photo + name), TabNav, Panel, Sections (each tab's content),
+  Terminal (typing intro, then an interactive prompt), Photo (initials fallback), Links.
+- `src/lib/commands.ts` — terminal commands as a pure function (`runCommand`), tested.
+  Commands only print text from `profile.ts`; `cd <tab>` switches tabs.
+- `src/lib/typing.ts`, `history.ts`, `links.ts`, `meta.ts` — small pure helpers, each tested.
+- `vite.config.ts` fills the page title/description from `profile.ts` at build time.
 - `vercel.json` — long-lived cache headers for hashed `/assets/*`.

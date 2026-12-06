@@ -14,6 +14,11 @@ export interface Project {
   link?: string;
 }
 
+export interface SkillGroup {
+  group: string;
+  items: string[];
+}
+
 export interface Education {
   school: string;
   degree: string;
@@ -36,7 +41,7 @@ export interface Profile {
   };
   experience: Experience[];
   projects: Project[];
-  skills: string[];
+  skills: SkillGroup[];
   education: Education[];
   terminalLines: string[];
 }
@@ -57,6 +62,7 @@ const profile: Profile = {
   location: "Washington, D.C.",
   links: {
     linkedin: "https://www.linkedin.com/in/brandon-leibman",
+    github: "https://github.com/bleibman",
   },
   experience: [
     {
@@ -174,53 +180,78 @@ const profile: Profile = {
     },
   ],
   skills: [
-    "Generative AI",
-    "LLMs",
-    "AI Agents",
-    "Retrieval-Augmented Generation (RAG)",
-    "Prompt Engineering",
-    "Vector Databases",
-    "Machine Learning",
-    "Anthropic Claude API",
-    "Claude Code",
-    "Python",
-    "TypeScript",
-    "SQL",
-    "React",
-    "Next.js",
-    "FastAPI",
-    "Full Stack Development",
-    "API Development",
-    "Software Architecture",
-    "Software Engineering",
-    "Git & GitHub",
-    "YAML",
-    "Data Engineering",
-    "ETL Pipelines",
-    "Data Warehouse ETL Testing",
-    "Data Modeling",
-    "PostgreSQL",
-    "Supabase",
-    "Database Management",
-    "Database Optimization & Tuning",
-    "Database Performance Management",
-    "Database Activity Monitoring",
-    "Geospatial Technologies",
-    "Databricks Platform",
-    "Databricks Lakeflow",
-    "Databricks Catalog Explorer",
-    "Databricks Asset Bundles",
-    "Databricks AI/BI Genie",
-    "Databricks Genie Ontology",
-    "Databricks App Builder",
-    "Business Intelligence Reporting",
-    "Data Visualization",
-    "Budgeting & Forecasting",
-    "Financial Modeling",
-    "Accounts Payable Processes",
-    "Microsoft Excel",
-    "Google Workspace",
-    "Stata",
+    {
+      group: "AI",
+      items: [
+        "Generative AI",
+        "LLMs",
+        "AI Agents",
+        "Retrieval-Augmented Generation (RAG)",
+        "Prompt Engineering",
+        "Vector Databases",
+        "Machine Learning",
+        "Anthropic Claude API",
+        "Claude Code",
+      ],
+    },
+    {
+      group: "Software",
+      items: [
+        "Python",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Next.js",
+        "FastAPI",
+        "Full Stack Development",
+        "API Development",
+        "Software Architecture",
+        "Software Engineering",
+        "Git & GitHub",
+        "YAML",
+      ],
+    },
+    {
+      group: "Data & Databases",
+      items: [
+        "Data Engineering",
+        "ETL Pipelines",
+        "Data Warehouse ETL Testing",
+        "Data Modeling",
+        "PostgreSQL",
+        "Supabase",
+        "Database Management",
+        "Database Optimization & Tuning",
+        "Database Performance Management",
+        "Database Activity Monitoring",
+        "Geospatial Technologies",
+      ],
+    },
+    {
+      group: "Databricks",
+      items: [
+        "Databricks Platform",
+        "Databricks Lakeflow",
+        "Databricks Catalog Explorer",
+        "Databricks Asset Bundles",
+        "Databricks AI/BI Genie",
+        "Databricks Genie Ontology",
+        "Databricks App Builder",
+      ],
+    },
+    {
+      group: "Analytics & Business",
+      items: [
+        "Business Intelligence Reporting",
+        "Data Visualization",
+        "Budgeting & Forecasting",
+        "Financial Modeling",
+        "Accounts Payable Processes",
+        "Microsoft Excel",
+        "Google Workspace",
+        "Stata",
+      ],
+    },
   ],
   education: [
     {
