@@ -56,7 +56,7 @@ const profile: Profile = {
   ],
   location: "Washington, D.C.",
   links: {
-    linkedin: "https://www.linkedin.com/in/brandonleibman",
+    linkedin: "https://www.linkedin.com/in/brandon-leibman",
   },
   experience: [
     {
